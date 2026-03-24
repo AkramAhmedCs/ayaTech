@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AYA — Innovate. Connect. Grow.</title>
+  <meta name="description" content="AYA is a software development studio specializing in custom web apps, automation, and digital infrastructure. We build software that moves businesses forward.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ───────────────────────────── CUSTOM PROPERTIES ─────────────────────────── */
+    :root {
+      --navy: #1a2a6c;
+      --navy-light: #1e3a8a;
+      --emerald: #15803d;
+      --emerald-dark: #166534;
+      --charcoal: #1f2937;
+      --bg-light: #f4f5f7;
+
+      /* Dark theme surfaces */
+      --surface-dark: #0a0e1a;
+      --surface-card: rgba(255, 255, 255, 0.04);
+      --surface-card-border: rgba(255, 255, 255, 0.08);
+      --surface-card-hover: rgba(255, 255, 255, 0.07);
+
+      /* Text */
+      --text-primary: #f0f2f5;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      /* Glow */
+      --glow-green: rgba(21, 128, 61, 0.5);
+      --glow-blue: rgba(30, 58, 138, 0.5);
+
+      /* Fonts */
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+
+      /* Spacing */
+      --section-padding: clamp(4rem, 10vw, 8rem) clamp(1rem, 5vw, 6rem);
+      --container-max: 1200px;
+
+      /* Transitions */
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ───────────────────────────── RESET & BASE ───────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--surface-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; cursor: pointer; border: none; }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ───────────────────────────── NAVIGATION ───────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.25rem clamp(1rem, 5vw, 4rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+    }
+
+    .nav.scrolled {
+      background: rgba(10, 14, 26, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.75rem;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--navy-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--emerald);
+      transition: width 0.3s var(--ease-out-expo);
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      padding: 0.6rem 1.5rem;
+      background: var(--emerald);
+      color: #fff !important;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--glow-green);
+    }
+
+    .nav-cta::after { display: none !important; }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-primary);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .nav-hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 768px) {
+      .nav-hamburger { display: flex; }
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 75%;
+        max-width: 320px;
+        height: 100vh;
+        background: rgba(10, 14, 26, 0.97);
+        backdrop-filter: blur(30px);
+        flex-direction: column;
+        justify-content: center;
+        gap: 2rem;
+        transition: right 0.4s var(--ease-out-expo);
+        padding: 2rem;
+      }
+      .nav-links.open { right: 0; }
+      .nav-links a { font-size: 1.1rem; }
+    }
+
+    /* ───────────────────────────── HERO ───────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 1.5rem 4rem;
+      overflow: hidden;
+    }
+
+    /* Animated mesh gradient background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 80%, rgba(21,128,61,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(26,42,108,0.35) 0%, transparent 60%),
+        radial-gradient(ellipse 90% 70% at 50% 50%, rgba(30,58,138,0.15) 0%, transparent 70%),
+        var(--surface-dark);
+      animation: meshShift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes meshShift {
+      0% {
+        background:
+          radial-gradient(ellipse 80% 60% at 20% 80%, rgba(21,128,61,0.25) 0%, transparent 60%),
+          radial-gradient(ellipse 60% 50% at 80% 20%, rgba(26,42,108,0.35) 0%, transparent 60%),
+          radial-gradient(ellipse 90% 70% at 50% 50%, rgba(30,58,138,0.15) 0%, transparent 70%),
+          var(--surface-dark);
+      }
+      50% {
+        background:
+          radial-gradient(ellipse 70% 50% at 70% 70%, rgba(21,128,61,0.3) 0%, transparent 55%),
+          radial-gradient(ellipse 80% 60% at 30% 30%, rgba(26,42,108,0.3) 0%, transparent 65%),
+          radial-gradient(ellipse 60% 80% at 60% 40%, rgba(30,58,138,0.2) 0%, transparent 60%),
+          var(--surface-dark);
+      }
+      100% {
+        background:
+          radial-gradient(ellipse 60% 70% at 40% 60%, rgba(21,128,61,0.2) 0%, transparent 50%),
+          radial-gradient(ellipse 70% 80% at 60% 10%, rgba(26,42,108,0.4) 0%, transparent 55%),
+          radial-gradient(ellipse 80% 50% at 30% 70%, rgba(30,58,138,0.15) 0%, transparent 65%),
+          var(--surface-dark);
+      }
+    }
+
+    /* SVG flowing lines */
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.12;
+      overflow: hidden;
+    }
+
+    .hero-lines svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Particle canvas */
+    #particles {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 860px;
+    }
+
+    .hero-content h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.2rem, 6vw, 4.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-content p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s var(--ease-out-expo);
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(21,128,61,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 40px rgba(21,128,61,0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1.5px solid var(--surface-card-border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      transform: translateY(-3px);
+    }
+
+
+
+    /* ───────────────────────────── SECTION SHARED ───────────────────────────── */
+    .section-label {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--emerald);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ───────────────────────────── SERVICES ───────────────────────────── */
+    .services {
+      padding: var(--section-padding);
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .services-header .section-subtitle { margin: 0 auto; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--surface-card);
+      border: 1px solid var(--surface-card-border);
+      border-radius: 16px;
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.4s var(--ease-out-expo);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--emerald), var(--navy-light), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .service-card:hover {
+      background: var(--surface-card-hover);
+      transform: translateY(-6px);
+      border-color: rgba(21, 128, 61, 0.2);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(21,128,61,0.15), rgba(30,58,138,0.15));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      color: var(--emerald);
+    }
+
+    .service-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .service-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ───────────────────────────── WHY AYA ───────────────────────────── */
+    .why-aya {
+      padding: var(--section-padding);
+    }
+
+    .why-aya-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .why-aya-header .section-subtitle { margin: 0 auto; }
+
+    .value-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 5rem;
+    }
+
+    .value-row:last-child { margin-bottom: 0; }
+    .value-row.reversed .value-text { order: 2; }
+    .value-row.reversed .value-visual { order: 1; }
+
+    .value-text h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.4rem, 3vw, 1.8rem);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .value-text p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 460px;
+    }
+
+    .value-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Code-style decorative blocks */
+    .code-block {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--surface-card-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .code-block::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 32px;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid var(--surface-card-border);
+    }
+
+    .code-block-dots {
+      display: flex;
+      gap: 6px;
+      position: absolute;
+      top: 10px;
+      left: 12px;
+    }
+
+    .code-block-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .code-block-dots span:nth-child(1) { background: #ff5f57; }
+    .code-block-dots span:nth-child(2) { background: #ffbd2e; }
+    .code-block-dots span:nth-child(3) { background: #28c840; }
+
+    .code-block-content {
+      margin-top: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .code-block-content .keyword { color: #c084fc; }
+    .code-block-content .function { color: #60a5fa; }
+    .code-block-content .string { color: #34d399; }
+    .code-block-content .comment { color: var(--text-muted); }
+    .code-block-content .bracket { color: #fbbf24; }
+
+    /* Geometric visual */
+    .geo-visual {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1;
+      position: relative;
+    }
+
+    .geo-ring {
+      position: absolute;
+      border: 1.5px solid var(--surface-card-border);
+      border-radius: 50%;
+      animation: geoSpin 20s linear infinite;
+    }
+
+    .geo-ring:nth-child(1) { inset: 0; }
+    .geo-ring:nth-child(2) { inset: 15%; animation-direction: reverse; border-color: rgba(21,128,61,0.2); }
+    .geo-ring:nth-child(3) { inset: 30%; animation-duration: 15s; border-color: rgba(30,58,138,0.2); }
+
+    .geo-ring::before {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 12px var(--glow-green);
+    }
+
+    .geo-center {
+      position: absolute;
+      inset: 40%;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(21,128,61,0.15), rgba(30,58,138,0.15));
+      border: 1px solid var(--surface-card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--emerald);
+    }
+
+    @keyframes geoSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Architecture diagram visual */
+    .arch-diagram {
+      width: 100%;
+      max-width: 420px;
+      background: #0d1117;
+      border: 1px solid var(--surface-card-border);
+      border-radius: 14px;
+      padding: 2rem 1.5rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .arch-diagram::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 32px;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid var(--surface-card-border);
+    }
+
+    .arch-diagram-dots {
+      display: flex;
+      gap: 6px;
+      position: absolute;
+      top: 10px;
+      left: 14px;
+    }
+
+    .arch-diagram-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .arch-diagram-dots span:nth-child(1) { background: #ff5f57; }
+    .arch-diagram-dots span:nth-child(2) { background: #ffbd2e; }
+    .arch-diagram-dots span:nth-child(3) { background: #28c840; }
+
+    .arch-diagram svg {
+      width: 100%;
+      height: auto;
+      margin-top: 0.75rem;
+    }
+
+    .arch-node {
+      fill: rgba(255,255,255,0.05);
+      stroke: var(--surface-card-border);
+      stroke-width: 1.5;
+      rx: 8;
+      transition: all 0.3s;
+    }
+
+    .arch-node-gateway {
+      fill: rgba(21,128,61,0.1);
+      stroke: rgba(21,128,61,0.35);
+    }
+
+    .arch-node-service {
+      fill: rgba(30,58,138,0.1);
+      stroke: rgba(30,58,138,0.35);
+    }
+
+    .arch-node-db {
+      fill: rgba(21,128,61,0.08);
+      stroke: rgba(21,128,61,0.3);
+    }
+
+    .arch-label {
+      font-family: var(--font-body);
+      font-size: 10px;
+      fill: var(--text-secondary);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .arch-label-bold {
+      font-weight: 600;
+      fill: var(--text-primary);
+      font-size: 10.5px;
+    }
+
+    .arch-line {
+      stroke-width: 1.5;
+      fill: none;
+      stroke-dasharray: 6 4;
+    }
+
+    .arch-line-green {
+      stroke: rgba(21,128,61,0.5);
+      animation: archFlow 2s linear infinite;
+    }
+
+    .arch-line-blue {
+      stroke: rgba(30,58,138,0.5);
+      animation: archFlow 2s linear infinite 0.5s;
+    }
+
+    .arch-arrow {
+      fill: rgba(21,128,61,0.6);
+    }
+
+    .arch-arrow-blue {
+      fill: rgba(30,58,138,0.6);
+    }
+
+    @keyframes archFlow {
+      from { stroke-dashoffset: 20; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .arch-icon {
+      font-size: 14px;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    @media (max-width: 768px) {
+      .value-row { grid-template-columns: 1fr; gap: 2rem; }
+      .value-row.reversed .value-text { order: 1; }
+      .value-row.reversed .value-visual { order: 2; }
+      .value-text p { max-width: 100%; }
+      .geo-visual { max-width: 260px; margin: 0 auto; }
+    }
+
+    /* ───────────────────────────── STATS ───────────────────────────── */
+    .stats {
+      padding: 4rem clamp(1rem, 5vw, 6rem);
+      background: linear-gradient(180deg, rgba(21,128,61,0.06) 0%, rgba(30,58,138,0.06) 100%);
+      border-top: 1px solid var(--surface-card-border);
+      border-bottom: 1px solid var(--surface-card-border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3rem);
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--navy-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-item p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 400px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ───────────────────────────── CTA ───────────────────────────── */
+    .cta-section {
+      padding: var(--section-padding);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--glow-green) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.15;
+      animation: ctaPulse 4s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    @keyframes ctaPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.15; }
+      50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.25; }
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-section h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+      line-height: 1.15;
+    }
+
+    .cta-section .btn-primary {
+      padding: 1rem 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    /* ───────────────────────────── CONTACT SECTION ───────────────────────────── */
+    .contact-section {
+      padding: var(--section-padding);
+    }
+
+    .contact-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .contact-header .section-subtitle { margin: 0 auto; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .contact-card {
+      background: var(--surface-card);
+      border: 1px solid var(--surface-card-border);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      text-align: center;
+      transition: all 0.4s var(--ease-out-expo);
+      text-decoration: none;
+      display: block;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--emerald), var(--navy-light), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .contact-card:hover {
+      background: var(--surface-card-hover);
+      transform: translateY(-6px);
+      border-color: rgba(21, 128, 61, 0.2);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .contact-card:hover::before { opacity: 1; }
+
+    .contact-card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(21,128,61,0.15), rgba(30,58,138,0.15));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+      color: var(--emerald);
+    }
+
+    .contact-card-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .contact-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .contact-card p {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      word-break: break-all;
+    }
+
+    @media (max-width: 700px) {
+      .contact-grid { grid-template-columns: 1fr; max-width: 400px; }
+    }
+
+    /* ───────────────────────────── FOOTER ───────────────────────────── */
+    .footer {
+      padding: 3rem clamp(1rem, 5vw, 6rem) 2rem;
+      border-top: 1px solid var(--surface-card-border);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-brand .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, var(--emerald), var(--navy-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-brand .footer-tagline {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--emerald); }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--surface-card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: all 0.3s;
+    }
+
+    .footer-social a:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      transform: translateY(-3px);
+    }
+
+    .footer-social svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+
+    /* ───────────────────────────── SCROLL ANIMATIONS ───────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-stagger {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+    }
+
+    .reveal-stagger.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ───────────────────────────── LOADING ───────────────────────────── */
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      background: var(--surface-dark);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s, visibility 0.6s;
+    }
+
+    .page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-text {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 2rem;
+      background: linear-gradient(135deg, var(--emerald), var(--navy-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: loaderPulse 1s ease-in-out infinite;
+    }
+
+    @keyframes loaderPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-text">AYA</div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <a href="#" class="nav-logo">AYA</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#why-aya">Why AYA</a>
+      <a href="#stats">Results</a>
+      <a href="mailto:akramaboukandil@gmail.com" class="nav-cta">Let's Talk</a>
+    </div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+
+    <!-- Flowing SVG lines -->
+    <div class="hero-lines">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path d="M0 450 Q360 300 720 500 T1440 400" stroke="url(#lineGrad)" stroke-width="1.5" fill="none">
+          <animate attributeName="d" dur="8s" repeatCount="indefinite"
+            values="M0 450 Q360 300 720 500 T1440 400;
+                    M0 400 Q360 550 720 350 T1440 500;
+                    M0 450 Q360 300 720 500 T1440 400" />
+        </path>
+        <path d="M0 550 Q360 400 720 600 T1440 500" stroke="url(#lineGrad2)" stroke-width="1" fill="none">
+          <animate attributeName="d" dur="10s" repeatCount="indefinite"
+            values="M0 550 Q360 400 720 600 T1440 500;
+                    M0 500 Q360 650 720 450 T1440 600;
+                    M0 550 Q360 400 720 600 T1440 500" />
+        </path>
+        <path d="M0 350 Q480 200 960 400 T1440 300" stroke="url(#lineGrad)" stroke-width="0.8" fill="none">
+          <animate attributeName="d" dur="12s" repeatCount="indefinite"
+            values="M0 350 Q480 200 960 400 T1440 300;
+                    M0 300 Q480 450 960 250 T1440 400;
+                    M0 350 Q480 200 960 400 T1440 300" />
+        </path>
+        <defs>
+          <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#15803d" />
+            <stop offset="100%" stop-color="#1e3a8a" />
+          </linearGradient>
+          <linearGradient id="lineGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#1e3a8a" />
+            <stop offset="100%" stop-color="#15803d" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Particles -->
+    <canvas id="particles"></canvas>
+
+    <div class="hero-content">
+      <h1>We Build Software That Moves Businesses Forward</h1>
+      <p>AYA is a software development studio specializing in custom web apps, automation, and digital infrastructure.</p>
+      <div class="hero-buttons">
+        <a href="mailto:akramaboukandil@gmail.com" class="btn btn-primary">Start a Project</a>
+        <a href="#services" class="btn btn-outline">See Our Work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SERVICES ═══════════════════ -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-header reveal">
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">End-to-End Software Solutions</h2>
+        <p class="section-subtitle">From concept to deployment, we craft digital products that drive real business results.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Custom Web Development -->
+        <div class="service-card reveal-stagger">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Custom Web Development</h3>
+          <p>High-performance web applications tailored to your workflows and business logic.</p>
+        </div>
+
+        <!-- Mobile Apps -->
+        <div class="service-card reveal-stagger">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <h3>Mobile Apps</h3>
+          <p>Cross-platform mobile experiences that feel native and perform flawlessly.</p>
+        </div>
+
+        <!-- API & Backend Systems -->
+        <div class="service-card reveal-stagger">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+          </div>
+          <h3>API & Backend Systems</h3>
+          <p>Robust, scalable server architectures and RESTful APIs built for growth.</p>
+        </div>
+
+        <!-- UI/UX Design -->
+        <div class="service-card reveal-stagger">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1 -4 10 15.3 15.3 0 0 1 -4 -10 15.3 15.3 0 0 1 4 -10z"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+          </div>
+          <h3>UI/UX Design</h3>
+          <p>Intuitive interfaces designed with empathy, backed by research and testing.</p>
+        </div>
+
+        <!-- Automation & Scripting -->
+        <div class="service-card reveal-stagger">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <h3>Automation & Scripting</h3>
+          <p>Eliminate repetitive tasks with smart automation and custom scripts.</p>
+        </div>
+
+        <!-- Tech Consulting -->
+        <div class="service-card reveal-stagger">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0 -3 -3H2z"/><path d="M22 3h-6a4 4 0 0 0 -4 4v14a3 3 0 0 1 3 -3h7z"/></svg>
+          </div>
+          <h3>Tech Consulting</h3>
+          <p>Strategic guidance on architecture, stack selection, and digital transformation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ WHY AYA ═══════════════════ -->
+  <section class="why-aya" id="why-aya">
+    <div class="container">
+      <div class="why-aya-header reveal">
+        <div class="section-label">Why AYA</div>
+        <h2 class="section-title">Built Different. By Design.</h2>
+        <p class="section-subtitle">We don't just write code — we engineer competitive advantages.</p>
+      </div>
+
+      <!-- Value 1: Speed -->
+      <div class="value-row reveal">
+        <div class="value-text">
+          <h3>Speed Without<br>Sacrificing Quality</h3>
+          <p>We move fast because our processes are battle-tested. Agile sprints, automated testing, and CI/CD pipelines mean you get production-ready code — on schedule.</p>
+        </div>
+        <div class="value-visual">
+          <div class="code-block">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <div class="code-block-content">
+              <span class="comment">// deploy.config.ts</span><br>
+              <span class="keyword">export const</span> <span class="function">pipeline</span> = <span class="bracket">{</span><br>
+              &nbsp;&nbsp;ci: <span class="string">"automated"</span>,<br>
+              &nbsp;&nbsp;tests: <span class="string">"100% coverage"</span>,<br>
+              &nbsp;&nbsp;deploy: <span class="string">"zero-downtime"</span>,<br>
+              &nbsp;&nbsp;speed: <span class="string">"blazing"</span> 🚀<br>
+              <span class="bracket">}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Value 2: Scale -->
+      <div class="value-row reversed reveal">
+        <div class="value-text">
+          <h3>Built for Scale<br>From Day One</h3>
+          <p>Every line of code is written with tomorrow in mind. Microservices, containerization, and cloud-native architecture ensure your product grows with your ambition.</p>
+        </div>
+        <div class="value-visual">
+          <div class="arch-diagram">
+            <div class="arch-diagram-dots"><span></span><span></span><span></span></div>
+            <svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg">
+              <!-- Client node -->
+              <rect class="arch-node" x="120" y="10" width="100" height="38" rx="8"/>
+              <text class="arch-label arch-icon" x="145" y="29">👤</text>
+              <text class="arch-label arch-label-bold" x="192" y="29">Client</text>
+
+              <!-- Arrow: Client → Gateway -->
+              <line class="arch-line arch-line-green" x1="170" y1="48" x2="170" y2="75"/>
+              <polygon class="arch-arrow" points="165,73 170,80 175,73"/>
+
+              <!-- API Gateway node -->
+              <rect class="arch-node arch-node-gateway" x="95" y="82" width="150" height="38" rx="8"/>
+              <text class="arch-label arch-icon" x="132" y="101">🔀</text>
+              <text class="arch-label arch-label-bold" x="193" y="101">API Gateway</text>
+
+              <!-- Arrow: Gateway → Service A -->
+              <line class="arch-line arch-line-blue" x1="140" y1="120" x2="85" y2="150"/>
+              <polygon class="arch-arrow-blue" points="80,146 82,155 90,149"/>
+
+              <!-- Arrow: Gateway → Service B -->
+              <line class="arch-line arch-line-blue" x1="200" y1="120" x2="255" y2="150"/>
+              <polygon class="arch-arrow-blue" points="250,149 258,155 260,146"/>
+
+              <!-- Service A -->
+              <rect class="arch-node arch-node-service" x="20" y="153" width="130" height="38" rx="8"/>
+              <text class="arch-label arch-icon" x="53" y="172">⚡</text>
+              <text class="arch-label arch-label-bold" x="102" y="172">Service A</text>
+
+              <!-- Service B -->
+              <rect class="arch-node arch-node-service" x="190" y="153" width="130" height="38" rx="8"/>
+              <text class="arch-label arch-icon" x="223" y="172">⚡</text>
+              <text class="arch-label arch-label-bold" x="272" y="172">Service B</text>
+
+              <!-- Arrow: Service A → Database -->
+              <line class="arch-line arch-line-green" x1="85" y1="191" x2="140" y2="218"/>
+              <polygon class="arch-arrow" points="135,214 142,222 145,213"/>
+
+              <!-- Arrow: Service B → Database -->
+              <line class="arch-line arch-line-green" x1="255" y1="191" x2="200" y2="218"/>
+              <polygon class="arch-arrow" points="195,213 198,222 205,214"/>
+
+              <!-- Database -->
+              <rect class="arch-node arch-node-db" x="110" y="220" width="120" height="38" rx="8"/>
+              <text class="arch-label arch-icon" x="142" y="239">🗄️</text>
+              <text class="arch-label arch-label-bold" x="189" y="239">Database</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Value 3: Communication -->
+      <div class="value-row reveal">
+        <div class="value-text">
+          <h3>Direct Communication,<br>No Fluff</h3>
+          <p>No account managers standing between you and your developers. Talk directly with the people building your product. Transparent timelines, honest estimates, real updates.</p>
+        </div>
+        <div class="value-visual">
+          <div class="geo-visual">
+            <div class="geo-ring"></div>
+            <div class="geo-ring"></div>
+            <div class="geo-ring"></div>
+            <div class="geo-center">↔</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ STATS ═══════════════════ -->
+  <section class="stats" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal-stagger">
+          <h3><span class="count-up" data-target="100">0</span>%</h3>
+          <p>Client Satisfaction Goal</p>
+        </div>
+        <div class="stat-item reveal-stagger">
+          <h3><span class="count-up" data-target="24">0</span>hr</h3>
+          <p>Average Response Time</p>
+        </div>
+        <div class="stat-item reveal-stagger">
+          <h3>Full-Stack</h3>
+          <p>Web, Mobile & Backend</p>
+        </div>
+        <div class="stat-item reveal-stagger">
+          <h3>0 Fluff</h3>
+          <p>Direct, No-Nonsense Communication</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CTA ═══════════════════ -->
+  <section class="cta-section" id="cta">
+    <div class="cta-glow"></div>
+    <div class="cta-content reveal">
+      <div class="section-label">Let's Work Together</div>
+      <h2>Ready to build<br>something great?</h2>
+      <a href="mailto:akramaboukandil@gmail.com" class="btn btn-primary">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CONTACT ═══════════════════ -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-header reveal">
+        <div class="section-label">Contact</div>
+        <h2 class="section-title">Let's Build Something Together</h2>
+        <p class="section-subtitle">Have a project in mind? Reach out and let's talk.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Email -->
+        <a href="mailto:akramaboukandil@gmail.com" class="contact-card reveal-stagger">
+          <div class="contact-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <h3>Email</h3>
+          <p>akramaboukandil@gmail.com</p>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/company/aya-innovations/" target="_blank" rel="noopener noreferrer" class="contact-card reveal-stagger">
+          <div class="contact-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </div>
+          <h3>LinkedIn</h3>
+          <p>aya-innovations</p>
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/AkramAhmedCs/ayaTech" target="_blank" rel="noopener noreferrer" class="contact-card reveal-stagger">
+          <div class="contact-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </div>
+          <h3>GitHub</h3>
+          <p>ayaTech</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo">AYA</div>
+          <div class="footer-tagline">Innovate. Connect. Grow.</div>
+        </div>
+
+        <div class="footer-links">
+          <a href="#services">Services</a>
+          <a href="#why-aya">Why AYA</a>
+          <a href="#stats">Results</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/aya-innovations/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="https://github.com/AkramAhmedCs/ayaTech" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:akramaboukandil@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 AYA. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ───────────────────────────── PAGE LOADER ───────────────────────────── */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('pageLoader').classList.add('hidden');
+      }, 600);
+    });
+
+    /* ───────────────────────────── NAV SCROLL ───────────────────────────── */
+    const nav = document.getElementById('mainNav');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    /* ───────────────────────────── HAMBURGER ───────────────────────────── */
+    const hamburger = document.getElementById('navHamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    /* ───────────────────────────── PARTICLES ───────────────────────────── */
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animFrame;
+
+    function resizeCanvas() {
+      const hero = document.getElementById('hero');
+      canvas.width = hero.offsetWidth;
+      canvas.height = hero.offsetHeight;
+    }
+
+    function createParticles() {
+      particles = [];
+      const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 15000));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          r: Math.random() * 1.5 + 0.5,
+          color: Math.random() > 0.5 ? 'rgba(21,128,61,0.4)' : 'rgba(30,58,138,0.4)'
+        });
+      }
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+
+        // Draw lines between nearby particles
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(21,128,61,${0.08 * (1 - dist / 120)})`;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+      });
+
+      animFrame = requestAnimationFrame(drawParticles);
+    }
+
+    resizeCanvas();
+    createParticles();
+    drawParticles();
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      createParticles();
+    });
+
+    /* ───────────────────────────── SCROLL REVEAL ───────────────────────────── */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Staggered reveal
+    const staggerObserver = new IntersectionObserver((entries) => {
+      const visibleEntries = entries.filter(e => e.isIntersecting);
+      visibleEntries.forEach((entry, i) => {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+          staggerObserver.unobserve(entry.target);
+        }, i * 120);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.reveal-stagger').forEach(el => staggerObserver.observe(el));
+
+    /* ───────────────────────────── COUNT UP ───────────────────────────── */
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target);
+          const duration = 2000;
+          const startTime = performance.now();
+
+          function updateCount(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease out cubic
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.floor(eased * target);
+
+            if (progress < 1) {
+              requestAnimationFrame(updateCount);
+            } else {
+              el.textContent = target;
+            }
+          }
+
+          requestAnimationFrame(updateCount);
+          countObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.count-up').forEach(el => countObserver.observe(el));
+
+    /* ───────────────────────────── SMOOTH SCROLL (FALLBACK) ───────────────────────────── */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(targetId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
